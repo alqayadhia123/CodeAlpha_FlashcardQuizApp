@@ -86,13 +86,13 @@ Statistics must be derived from actual recorded user review events or explicitly
 - JSON import runs inside a transaction and remaps imported card IDs so imported review events can point to the newly created local cards.
 - Export is a JSON snapshot; it is not a synchronization protocol and does not merge concurrent devices.
 
-### Known restore limitation requiring a code fix
+### Implemented restore hardening and remaining boundaries
 
-JSON serialization converts JavaScript `Date` values nested inside the FSRS scheduler object into strings. The current import path validates basic flashcard fields and inserts the parsed object, but does not yet reconstruct and validate every date-bearing field in the FSRS state. A backup containing reviewed cards therefore needs a dedicated, version-aware serialization/rehydration implementation and round-trip tests before it can be considered fully reliable.
+JSON serialization converts JavaScript `Date` values nested inside the FSRS scheduler object into ISO strings. The current importer now validates backup schema version 1, card fields and counters, review-event references, and required FSRS-7 state fields. It reconstructs the FSRS `dueAt` and `lastReviewAt` values as JavaScript `Date` objects before persistence, remaps imported card IDs, and performs card/review insertion in one transaction.
 
-The current importer also needs stronger schema-version, finite-number, counter, and review-event validation. Do not claim complete backup compatibility until those checks and tests are implemented.
+A repository test now exercises a reviewed-card backup round-trip, verifies restored date objects, and submits another review after restore. This is test coverage added to the branch; its CI result is still pending until the workflow completes on the candidate commit.
 
-Any future schema change must use an explicit Dexie version migration. Never silently reset the database or rewrite historical scheduling state to accommodate a new schema.
+The importer intentionally rejects unsupported schema versions and incomplete FSRS state rather than fabricating missing scheduling values. It does not perform cross-version FSRS state migration, cloud synchronization, or deduplicating merge imports. Any future schema change must use an explicit Dexie version migration. Never silently reset the database or rewrite historical scheduling state to accommodate a new schema.
 
 ## 6. Offline-first and privacy model
 
