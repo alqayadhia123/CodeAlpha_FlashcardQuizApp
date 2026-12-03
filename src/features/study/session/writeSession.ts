@@ -25,15 +25,14 @@ export function writeSessionReducer(
     case 'TYPE':
       return state.checked ? state : {...state, answer: action.value, comparison: 'empty'};
     case 'CHECK':
-      return state.answer.trim()
-        ? {...state, checked: true, comparison: compareAnswer(state.answer, action.expected).verdict}
-        : state;
+      if (state.checked || !state.answer.trim()) return state;
+      return {...state, checked: true, comparison: compareAnswer(state.answer, action.expected).verdict};
     case 'RESET':
       return createWriteSession();
   }
 }
 
-/** A non-exact answer is never promoted to success by string similarity. */
+/** Keep FSRS rating decisions explicit; text similarity never chooses a rating. */
 export function selfGradeWriteAnswer(rating: Rating): Rating {
   return rating;
 }
