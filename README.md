@@ -4,13 +4,12 @@
 
 An English/Arabic, offline-first flashcard Progressive Web App (PWA) built as a CodeAlpha application-development project. Create cards, organize them by category, practice active recall, and keep your learning data in the browser.
 
- > **Project status:** v0.2 active-recall candidate. The Learn, Write, Match, and Mock Test interfaces are implemented on the work branch. A Vercel Preview is available for review; this is not a production release.
+> **Project status:** v0.2 active-recall candidate. The Learn, Write, Match, and Mock Test interfaces are implemented on the work branch. A Vercel Preview is available for review; this is not a production release.
 
 ## Current features
 
 - Create, edit, delete, search, and filter flashcards by category.
 - Classic FSRS review flow with answer reveal, previous/next navigation, and four recall ratings.\n- Learner-facing Learn rounds with missed-card revisit, exact-match Write practice with self-grading for non-exact answers, timed-free Match pairs, and randomized Mock Tests with answer feedback.
-- Four recall ratings: Again, Hard, Good, and Easy.
 - FSRS-7 scheduling integration through `ts-fsrs` (desired retention configured to 0.9).
 - Per-card review counters and accuracy display.
 - JSON backup export/import with schema validation, FSRS date restoration, and imported review-ID remapping.
