@@ -6,7 +6,7 @@ export interface QuizQuestion { id:number; prompt:string; correctAnswer:string; 
 
 export function normalizeAnswer(value:string):string {
  return value.normalize('NFKC').toLocaleLowerCase()
-  .replace(/[\\u064B-\\u065F\\u0670\\u0640]/g,'')
+  .replace(/[ًٌٍَُِّْـ]/g,'')
   .replace(/[أإآ]/g,'ا').replace(/ى/g,'ي')
   .replace(/[.,!?؟،؛:()[\\]{}\"']/g,' ')
   .replace(/\\s+/g,' ').trim();
