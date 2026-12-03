@@ -153,7 +153,7 @@ export const cardRepository = {
 
   async categories(): Promise<string[]> {
     const rows = await db.cards.orderBy('category').toArray();
-    return Array.from(new Set(rows.map((card) => card.category));
+    return Array.from(new Set(rows.map((card) => card.category)));
   },
 
   async save(input: CardInput, id?: number): Promise<number> {
