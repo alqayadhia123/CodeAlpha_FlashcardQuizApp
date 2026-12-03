@@ -11,6 +11,9 @@ import {
 } from '../domain/card';
 
 const ratings: Rating[] = ['again', 'hard', 'good', 'easy'];
+
+// Reject oversized backups before parsing or allocating database records.
+export const MAX_BACKUP_BYTES = 5 * 1024 * 1024;
 type FsrsGrade = Parameters<SchedulerInstance['review']>[0]['grade'];
 
 const schedulerPromise = DefaultScheduler({
@@ -229,6 +232,10 @@ export const cardRepository = {
   },
 
   async importJson(raw: string): Promise<number> {
+    if (typeof raw !== 'string' || new TextEncoder().encode(raw).byteLength > MAX_BACKUP_BYTES) {
+      throw new Error('Backup file exceeds the 5 MiB size limit.');
+    }
+
     let data: unknown;
     try {
       data = JSON.parse(raw);
