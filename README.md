@@ -52,8 +52,8 @@ GitHub Actions runs the same three gates for pushes to `main` and `work/**`, and
 
 ## Live preview and browser development
 
-- **Vercel Preview (review only):** https://recall-flashcard-studio-ifcb5q28o-alqayadhia-5816s-projects.vercel.app
-- **Preview branch:** `work/flashcard-pwa-v0.1.0` · commit `44bc9119c32ad6d18bc4e76b1e1a078a9ed4cb3f`. This URL is not a production release.
+- **Vercel Preview (review only):** https://recall-flashcard-studio-kr66iotqn-alqayadhia-5816s-projects.vercel.app
+- **Preview branch:** `work/flashcard-pwa-v0.1.0` · commit `36d4cb0150d6997d2c8641b2f426a565d1c88927`. This URL is not a production release.
 - **StackBlitz:** use its GitHub import flow to open the public repository in a browser-based development environment. It is a convenience for inspection, not a substitute for the repository's CI gates.
 - **Production hosting:** not configured or authorized. Preview deployment only.
 
