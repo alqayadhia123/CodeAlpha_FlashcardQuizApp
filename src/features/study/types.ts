@@ -1,6 +1,6 @@
 import type {Flashcard, Rating} from '../../domain/card';
 
-export type AnswerComparison = 'exact' | 'needs-review' | 'empty';
+export type AnswerComparison = 'exact' | 'needs-review' | 'wrong' | 'empty';
 
 export interface StudyReviewPort {
   recordReview(cardId: number, rating: Rating): Promise<void>;
