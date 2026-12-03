@@ -1,5 +1,6 @@
-import {fireEvent, render, screen, waitFor} from '@testing-library/react';
-import {describe, expect, it, vi} from 'vitest';
+import {cleanup, fireEvent, render, screen, waitFor} from '@testing-library/react';
+import {afterEach, describe, expect, it, vi} from 'vitest';
+afterEach(cleanup);
 import type {Flashcard} from '../src/domain/card';
 import {StudyModeSession} from '../src/StudyModes';
 
@@ -36,10 +37,10 @@ describe('write mode answer feedback', () => {
     });
     fireEvent.click(screen.getByRole('button', {name: 'تحقق من الإجابة'}));
 
-    expect(screen.getByRole('button', {name: 'كانت صحيحة'})).toBeInTheDocument();
+    expect(screen.getByRole('button', {name: 'كنت أعرفها'})).toBeInTheDocument();
     expect(screen.getByRole('button', {name: 'أحتاج إلى مراجعتها'})).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole('button', {name: 'كانت صحيحة'}));
+    fireEvent.click(screen.getByRole('button', {name: 'كنت أعرفها'}));
     await waitFor(() => expect(onReview).toHaveBeenCalledWith(1, 'good'));
     expect(await screen.findByText('اكتملت الجلسة')).toBeInTheDocument();
   });
@@ -52,7 +53,7 @@ describe('write mode answer feedback', () => {
     fireEvent.click(screen.getByRole('button', {name: 'تحقق من الإجابة'}));
 
     expect(screen.getByRole('button', {name: 'أحتاج إلى مراجعتها'})).toBeInTheDocument();
-    expect(screen.queryByRole('button', {name: 'كانت صحيحة'})).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', {name: 'كنت أعرفها'})).not.toBeInTheDocument();
   });
 
   it('offers only continue for an exact answer', () => {
@@ -63,7 +64,7 @@ describe('write mode answer feedback', () => {
     fireEvent.click(screen.getByRole('button', {name: 'تحقق من الإجابة'}));
 
     expect(screen.getByRole('button', {name: 'متابعة'})).toBeInTheDocument();
-    expect(screen.queryByRole('button', {name: 'كانت صحيحة'})).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', {name: 'كنت أعرفها'})).not.toBeInTheDocument();
     expect(screen.queryByRole('button', {name: 'أحتاج إلى مراجعتها'})).not.toBeInTheDocument();
   });
 });
