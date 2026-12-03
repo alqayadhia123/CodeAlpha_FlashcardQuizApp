@@ -1,31 +1,103 @@
-import type {Flashcard} from './card';
+import type { Flashcard } from './card';
 
-export type StudyMode='flashcards'|'learn'|'write'|'match'|'mock-test';
-export interface MatchPair { id:number; prompt:string; answer:string }
-export interface QuizQuestion { id:number; prompt:string; correctAnswer:string; options:string[] }
+export type StudyMode = 'flashcards' | 'learn' | 'write' | 'match' | 'mock-test';
 
-export function normalizeAnswer(value:string):string {
- return value.normalize('NFKC').toLocaleLowerCase()
-  .replace(/[ًٌٍَُِّْـ]/g,'')
-  .replace(/[أإآ]/g,'ا').replace(/ى/g,'ي')
-  .replace(/[.,!?؟،؛:(){}"']/g,' ')
-  .replace(/\s+/g,' ').trim();
+export interface MatchPair {
+  id: number;
+  prompt: string;
+  answer: string;
 }
-export function answersMatch(expected:string,actual:string):boolean {
- const left=normalizeAnswer(expected),right=normalizeAnswer(actual);
- return left.length>0 && left===right;
+
+export interface QuizQuestion {
+  id: number;
+  prompt: string;
+  correctAnswer: string;
+  options: string[];
 }
-export function shuffle<T>(items:readonly T[],random:()=>number=Math.random):T[] {
- const result=[...items];
- for(let i=result.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[result[i],result[j]]=[result[j],result[i]];}
- return result;
+
+export function normalizeAnswer(value: string): string {
+  return value
+    .normalize('NFKC')
+    .toLowerCase()
+    .replace(/[\u064B-\u065F\u0670\u0640]/g, '')
+    .replace(/[أإآٱ]/g, 'ا')
+    .replace(/ى/g, 'ي')
+    // Keep technical-significant characters such as + and # (C++ !== C).
+    .replace(/[.,!?؟،؛:(){}"'\u2018\u2019\u201C\u201D]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
 }
-export function buildMatchPairs(cards:readonly Flashcard[],limit=8):MatchPair[] {
- return cards.filter(c=>typeof c.id==='number').slice(0,Math.max(0,limit)).map(c=>({id:c.id as number,prompt:c.question,answer:c.answer}));
+
+export function answersMatch(expected: string, actual: string): boolean {
+  const left = normalizeAnswer(expected);
+  const right = normalizeAnswer(actual);
+  return left.length > 0 && left === right;
 }
-export function buildMockQuestion(card:Flashcard,pool:readonly Flashcard[],random:()=>number=Math.random):QuizQuestion {
- const distractors=shuffle(pool.filter(c=>c.id!==card.id && c.answer.trim()!==card.answer.trim()),random).map(c=>c.answer.trim()).filter((a,i,all)=>all.indexOf(a)===i).slice(0,3);
- return {id:card.id??-1,prompt:card.question,correctAnswer:card.answer,options:shuffle([card.answer,...distractors],random)};
+
+export function shuffle<T>(items: readonly T[], random: () => number = Math.random): T[] {
+  const result = [...items];
+  for (let i = result.length - 1; i > 0; i--) {
+    const j = Math.floor(random() * (i + 1));
+    [result[i], result[j]] = [result[j], result[i]];
+  }
+  return result;
 }
-export function buildLearnQueue(cards:readonly Flashcard[],random:()=>number=Math.random,roundSize=7):Flashcard[] {return shuffle(cards,random).slice(0,Math.max(0,roundSize));}
-export function requeueMissed(queue:readonly Flashcard[],card:Flashcard,wasCorrect:boolean):Flashcard[] {return wasCorrect?[...queue]:[...queue,card];}
+
+export function buildMatchPairs(cards: readonly Flashcard[], limit = 8): MatchPair[] {
+  return cards
+    .filter((card): card is Flashcard & { id: number } => typeof card.id === 'number')
+    .slice(0, Math.max(0, limit))
+    .map((card) => ({ id: card.id, prompt: card.question, answer: card.answer }));
+}
+
+export function buildMockQuestion(
+  card: Flashcard,
+  pool: readonly Flashcard[],
+  random: () => number = Math.random,
+): QuizQuestion {
+  const normalizedTarget = normalizeAnswer(card.answer);
+  const seenAnswers = new Set<string>();
+
+  const distractors = shuffle(
+    pool.filter((candidate) => {
+      const isCurrentCard =
+        card.id !== undefined && candidate.id !== undefined
+          ? candidate.id === card.id
+          : candidate === card;
+      const normalized = normalizeAnswer(candidate.answer);
+
+      if (isCurrentCard || !normalized || normalized === normalizedTarget || seenAnswers.has(normalized)) {
+        return false;
+      }
+
+      seenAnswers.add(normalized);
+      return true;
+    }),
+    random,
+  )
+    .map((candidate) => candidate.answer.trim())
+    .slice(0, 3);
+
+  return {
+    id: card.id ?? -1,
+    prompt: card.question,
+    correctAnswer: card.answer,
+    options: shuffle([card.answer, ...distractors], random),
+  };
+}
+
+export function buildLearnQueue(
+  cards: readonly Flashcard[],
+  random: () => number = Math.random,
+  roundSize = 7,
+): Flashcard[] {
+  return shuffle(cards, random).slice(0, Math.max(0, roundSize));
+}
+
+export function requeueMissed(
+  queue: readonly Flashcard[],
+  card: Flashcard,
+  wasCorrect: boolean,
+): Flashcard[] {
+  return wasCorrect ? [...queue] : [...queue, card];
+}
