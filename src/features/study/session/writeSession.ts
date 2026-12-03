@@ -26,7 +26,7 @@ export function writeSessionReducer(
       return state.checked ? state : {...state, answer: action.value, comparison: 'empty'};
     case 'CHECK':
       return state.answer.trim()
-        ? {...state, checked: true, comparison: compareAnswer(action.expected, state.answer)}
+        ? {...state, checked: true, comparison: compareAnswer(state.answer, action.expected).verdict}
         : state;
     case 'RESET':
       return createWriteSession();
