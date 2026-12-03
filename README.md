@@ -1,42 +1,73 @@
-# CodeAlpha Flashcard Quiz App
+# Recall — Flashcard Studio
 
-Bilingual English/Arabic offline-first Progressive Web App for creating, organizing, studying, and reviewing flashcards.
+[![Quality gates](https://github.com/alqayadhia123/CodeAlpha_FlashcardQuizApp/actions/workflows/ci.yml/badge.svg)](https://github.com/alqayadhia123/CodeAlpha_FlashcardQuizApp/actions/workflows/ci.yml)
 
-## Features
-- Create, edit, delete, search, and categorize flashcards.
-- Study mode with answer reveal and previous/next navigation.
-- FSRS-7 adaptive spaced repetition and due-card queue.
-- Active-recall domain toolkit: Learn queue, Arabic-aware typed-answer matching, matching pairs, and multiple-choice question generation.
-- Product, architecture, reference research, roadmap, and QA documentation.
-- Four recall ratings: Again, Hard, Good, Easy.
-- FSRS-7 adaptive spaced repetition with 90% desired retention.
-- Per-card due dates and local review scheduling.
-- Review history and per-card accuracy counters.
-- JSON backup export/import with validation.
-- Responsive layout and Arabic RTL interface.
-- IndexedDB persistence through Dexie.
-- Installable PWA with app-shell offline caching.
+An English/Arabic, offline-first flashcard Progressive Web App (PWA) built as a CodeAlpha application-development project. Create cards, organize them by category, practice active recall, and keep your learning data in the browser.
 
-## Stack
-React 19 · TypeScript 5 · Vite 6 · Dexie 4 · Vitest · Testing Library · Workbox.
+> **Project status:** foundation / v0.1.0. The live demo is not published yet. Advanced study modes and analytics are tracked in the roadmap and are not presented as completed UI features.
 
-## Requirements and run
-Node.js 24+ (required by ts-fsrs v6) and npm 10+.
+## Current features
+
+- Create, edit, delete, search, and filter flashcards by category.
+- Study flow with answer reveal and previous/next navigation.
+- Four recall ratings: Again, Hard, Good, and Easy.
+- FSRS-7 scheduling integration through `ts-fsrs` (desired retention configured to 0.9).
+- Per-card review counters and accuracy display.
+- JSON backup export/import (restore of reviewed FSRS cards requires the documented serialization hardening before production use).
+- English/Arabic UI with RTL layout.
+- Dexie + IndexedDB local persistence.
+- PWA app-shell/offline configuration.
+
+## Roadmap
+
+Learn / Write / Match / Mock Test screens, decks and tags, subject-level analytics, CSV/PDF/Anki import, concept maps, and a validated adaptive mastery model are planned. See [docs/ROADMAP.md](docs/ROADMAP.md).
+
+## Tech stack
+
+React 19 · TypeScript · Vite 6 · Dexie 4 · IndexedDB · ts-fsrs · Vitest · Testing Library · vite-plugin-pwa.
+
+## Requirements and local setup
+
+- Node.js 24 or later
+- npm 10 or later
 
 ```bash
+git clone https://github.com/alqayadhia123/CodeAlpha_FlashcardQuizApp.git
+cd CodeAlpha_FlashcardQuizApp
 npm install
 npm run dev
 ```
 
 ## Quality gates
+
+Run before submitting a change:
+
 ```bash
 npm run typecheck
 npm test
 npm run build
 ```
 
-## Data/privacy
-Data remains in IndexedDB on the current browser/device. There is no account or cloud synchronization. Export backups before clearing browser data. This is a learning tool, not an accredited assessment system.
+GitHub Actions runs the same three gates for pushes to `main` and `work/**`, and for pull requests targeting `main`. See [TESTING.md](TESTING.md) for automated coverage and the manual checklist.
+
+## Live preview and browser development
+
+- **Live demo:** not published yet; no live URL is claimed.
+- **StackBlitz:** use its GitHub import flow to open the public repository in a browser-based development environment. It is a convenience for inspection, not a substitute for the repository's CI gates.
+- **Free static hosting:** [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) documents Cloudflare Pages and Vercel setup. No deployment has been performed.
+
+## Architecture, testing, and demo
+
+- [Architecture and data integrity](docs/ARCHITECTURE.md)
+- [Testing strategy](TESTING.md)
+- [Free deployment guide](docs/DEPLOYMENT.md)
+- [90-second demo script](docs/DEMO_SCRIPT.md)
+- [Roadmap](docs/ROADMAP.md)
+
+## Data and privacy
+
+Learning data is stored locally in IndexedDB on the current browser/device. The current project has no account system or cloud synchronization. Export a backup before clearing browser data or switching devices. See the architecture document for restore limitations and data-integrity requirements.
 
 ## Verification status
-CI is configured to run typecheck, tests, and production build. Do not claim release readiness until the workflow passes and Android Chrome manual checks are recorded.
+
+Do not treat this README or a badge image as proof of release readiness by itself. Verify the workflow for the exact candidate commit and complete the manual Android Chrome/PWA checklist before tagging or deployment.
