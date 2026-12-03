@@ -1,6 +1,7 @@
 import {useMemo,useState} from 'react';
 import type {Flashcard,Rating} from './domain/card';
-import {answersMatch,buildLearnQueue,buildMatchPairs,buildMockQuestion,shuffle} from './domain/studyModes';
+import {buildLearnQueue,buildMatchPairs,buildMockQuestion,shuffle} from './domain/studyModes';
+import {compareAnswer} from './features/study/text/compareAnswer';
 export type StudyModeKey='learn'|'write'|'match'|'mock-test';
 type Lang='en'|'ar';
 interface Props{mode:StudyModeKey;cards:Flashcard[];lang:Lang;onExit:()=>void;onReview:(id:number,rating:Rating)=>Promise<void>}
@@ -12,7 +13,7 @@ export function StudyModeSession({mode,cards,lang,onExit,onReview}:Props){
  const [prompts]=useState(()=>shuffle(buildMatchPairs(persisted))),[answers]=useState(()=>shuffle(buildMatchPairs(persisted)));
  const [selected,setSelected]=useState<number|null>(null),[matched,setMatched]=useState<Set<number>>(()=>new Set()),[mismatches,setMismatches]=useState(0);
  const [testCards]=useState(()=>shuffle(persisted));const [testQuestions]=useState(()=>testCards.map(card=>buildMockQuestion(card,persisted)));const [testPosition,setTestPosition]=useState(0),[testSelected,setTestSelected]=useState<string|null>(null),[testScore,setTestScore]=useState(0),[testDone,setTestDone]=useState(false);
- const current=queue[position],testCard=testCards[testPosition],quiz=testQuestions[testPosition],exact=!!current&&answersMatch(current.answer,typed);
+ const current=queue[position],testCard=testCards[testPosition],quiz=testQuestions[testPosition],comparison=current?compareAnswer(current.answer,typed):'empty',exact=comparison==='exact';
  async function gradeLearn(known:boolean){if(!current?.id)return;await onReview(current.id,known?'good':'again');const nextSeen=new Set(seen);nextSeen.add(current.id);setSeen(nextSeen);if(!known&&!seen.has(current.id))setQueue(q=>[...q,current]);setRevealed(false);setPosition(p=>p+1)}
  async function gradeWrite(rating:Rating){if(!current?.id)return;await onReview(current.id,rating);setWriteChecked(false);setTyped('');setPosition(p=>p+1)}
  async function chooseAnswer(id:number){if(selected===null)return;if(selected===id){const next=new Set(matched);next.add(id);setMatched(next);await onReview(id,'good')}else setMismatches(n=>n+1);setSelected(null)}
