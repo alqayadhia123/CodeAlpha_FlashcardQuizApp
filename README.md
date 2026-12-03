@@ -6,6 +6,8 @@ Bilingual English/Arabic offline-first Progressive Web App for creating, organiz
 - Create, edit, delete, search, and categorize flashcards.
 - Study mode with answer reveal and previous/next navigation.
 - Four recall ratings: Again, Hard, Good, Easy.
+- FSRS-7 adaptive spaced repetition with 90% desired retention.
+- Per-card due dates and local review scheduling.
 - Review history and per-card accuracy counters.
 - JSON backup export/import with validation.
 - Responsive layout and Arabic RTL interface.
@@ -16,7 +18,7 @@ Bilingual English/Arabic offline-first Progressive Web App for creating, organiz
 React 19 · TypeScript 5 · Vite 6 · Dexie 4 · Vitest · Testing Library · Workbox.
 
 ## Requirements and run
-Node.js 20.19+ and npm 10+.
+Node.js 24+ (required by ts-fsrs v6) and npm 10+.
 
 ```bash
 npm install
