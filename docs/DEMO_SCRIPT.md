@@ -2,27 +2,29 @@
 
 ## Goal
 
-Show the current working product honestly in 90 seconds. Demonstrate only features that exist in the current UI; do not imply that planned study modes, analytics, cloud sync, or live hosting are complete.
+Demonstrate the current v0.2 active-recall candidate honestly. The preview is a review deployment, not a production release. Use non-sensitive sample cards and show only behavior that has been verified in the current UI.
 
 ## Recording outline
 
 | Time | Screen / action | Narration |
 |---|---|---|
-| 0–10s | Show Recall title and bilingual UI | “Recall is an offline-first flashcard PWA for active recall, built with React, TypeScript, and IndexedDB.” |
-| 10–25s | Create a card with question, answer, and category | “Users can create and categorize their own learning cards.” |
-| 25–38s | Search and filter the library; edit a card | “The library supports search, category filtering, and editing.” |
-| 38–55s | Open Study, reveal answer, rate a card | “Study mode uses four recall ratings and an FSRS-7 scheduling integration.” |
-| 55–65s | Switch English to Arabic | “The interface supports English and Arabic, including right-to-left layout.” |
-| 65–75s | Export JSON backup | “Learner data is stored locally, with a JSON export for backup.” |
-| 75–90s | Show GitHub repository, README, and latest CI run | “The repository documents architecture and testing. The workflow status shown here belongs to this exact commit.” |
+| 0–8s | Open the Recall preview and show the bilingual shell | “Recall is an offline-first English/Arabic flashcard PWA. Learning data stays in the browser.” |
+| 8–18s | Create two or more cards with different categories | “Cards can be created and organized locally by category.” |
+| 18–30s | Open Learn, reveal an answer, mark one known and one missed | “Learn uses active recall and brings a missed card back once during the session.” |
+| 30–42s | Open Write; submit one exact answer and one non-exact answer | “Write accepts normalized exact answers. Non-exact answers are shown for self-grading rather than being marked correct by fuzzy matching.” |
+| 42–52s | Open Match and pair two prompts with their answers | “Match is a paired retrieval exercise with a mismatch counter.” |
+| 52–65s | Open Mock Test, answer a question, show feedback and score | “Mock Test randomizes answer choices, gives immediate feedback, and reports the session score.” |
+| 65–75s | Open classic Study and rate a card | “The original review flow remains available and uses FSRS-7 scheduling.” |
+| 75–82s | Switch English to Arabic | “The interface supports English and Arabic with right-to-left layout.” |
+| 82–90s | Show GitHub Actions run and exact commit | “The exact candidate commit passed typecheck, unit tests, and production build. Manual Android QA remains outstanding.” |
 
 ## Recording checklist
 
 - [ ] Use a clean browser profile with non-sensitive demo content.
-- [ ] Add sample cards before recording; do not expose personal learner data.
-- [ ] Show the actual deployed/localhost URL accurately.
-- [ ] If running locally, label it as a local demo, not a live website.
-- [ ] Show CI only after opening the workflow run and confirming the commit SHA and all three gates.
-- [ ] Do not show a green badge as proof if the run is pending or belongs to another commit.
-- [ ] Avoid claiming full backup restore until reviewed FSRS date rehydration is implemented and tested.
+- [ ] Add at least four sample cards with unique answers for Match and Mock Test.
+- [ ] Verify each interaction in the preview before recording.
+- [ ] Show the Vercel URL as a Preview, not as a production website.
+- [ ] Show CI only after confirming the run's SHA and all three quality gates.
+- [ ] Do not claim educational effectiveness or adaptive mastery from this release.
+- [ ] Do not claim Android installation/offline behavior until manually tested on a device.
 - [ ] Keep the final video between 60 and 120 seconds.

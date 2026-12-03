@@ -9,8 +9,8 @@
 
 ## v0.2 — Active recall
 - [x] Pure domain primitives for learn/write/match/mock-test
-- [ ] Complete learner-facing study-mode screens
-- [ ] Explanation and answer-review flow
+- [x] Complete learner-facing Learn / Write / Match / Mock Test screens
+- [x] Immediate answer feedback and self-grading for non-exact typed answers
 - [ ] Keyboard and screen-reader QA
 
 ## v0.3 — Learning analytics

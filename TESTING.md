@@ -28,7 +28,9 @@ Automated suites cover repository persistence and the pure study-mode domain hel
 - Updating card content without resetting review metrics.
 - Deleting a card and its associated review history.
 - A reviewed-card JSON backup round-trip, including FSRS date rehydration and a subsequent review.
-- Rejection of malformed JSON and unsupported backup schema versions.\n- Arabic diacritic normalization and strict exact-answer matching (partial/approximate answers are rejected).\n- Learn queue sizing/requeue behavior, matching-pair construction, and unique multiple-choice options.
+- Rejection of malformed JSON and unsupported backup schema versions.
+- Arabic diacritic normalization and strict exact-answer matching (partial/approximate answers are rejected).
+- Learn queue sizing/requeue behavior, matching-pair construction, and unique multiple-choice options.
 
 Automated domain tests do not prove learner-facing interaction quality. UI accessibility, full browser interaction, offline behavior, and Android installation still require manual verification.
 
@@ -45,6 +47,10 @@ Automated domain tests do not prove learner-facing interaction quality. UI acces
 - [ ] Reload and verify IndexedDB persistence.
 - [ ] Load the app online, then test the cached app shell offline.
 - [ ] Switch English/Arabic and inspect RTL.
+- [ ] Learn: reveal answers, rate recall, and confirm a missed card returns once.
+- [ ] Write: exact normalized answers are accepted; partial/approximate answers open self-grading.
+- [ ] Match: pair prompts and answers; verify mismatch counter and completion.
+- [ ] Mock Test: verify stable options, answer feedback, and final score.
 - [ ] Test narrow viewport (360px) and keyboard navigation.
 - [ ] Check focus visibility, accessible names, dialog Escape behavior, and screen-reader announcements.
 
