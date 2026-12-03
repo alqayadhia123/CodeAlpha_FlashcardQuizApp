@@ -13,7 +13,7 @@ An English/Arabic, offline-first flashcard Progressive Web App (PWA) built as a 
 - Four recall ratings: Again, Hard, Good, and Easy.
 - FSRS-7 scheduling integration through `ts-fsrs` (desired retention configured to 0.9).
 - Per-card review counters and accuracy display.
-- JSON backup export/import (restore of reviewed FSRS cards requires the documented serialization hardening before production use).
+- JSON backup export/import with schema validation, FSRS date restoration, and imported review-ID remapping.
 - English/Arabic UI with RTL layout.
 - Dexie + IndexedDB local persistence.
 - PWA app-shell/offline configuration.
