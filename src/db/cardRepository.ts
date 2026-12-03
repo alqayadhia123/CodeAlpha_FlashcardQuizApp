@@ -3,7 +3,7 @@ import {validateCard,type CardInput,type Flashcard,type Rating,type ReviewEvent}
 const ratings:Rating[]=['again','hard','good','easy'];
 export const cardRepository={
  async list():Promise<Flashcard[]>{return db.cards.orderBy('updatedAt').reverse().toArray()},
- async categories():Promise<string[]>{const rows=await db.cards.orderBy('category').toArray();return Array.from(new Set(rows.map((c:Flashcard)=>c.category))},
+ async categories():Promise<string[]>{const rows=await db.cards.orderBy('category').toArray();return Array.from(new Set(rows.map((c:Flashcard)=>c.category)))},
  async save(input:CardInput,id?:number):Promise<number>{const errors=validateCard(input);if(errors.length)throw new Error(errors.join(' '));const clean={question:input.question.trim(),answer:input.answer.trim(),category:input.category.trim()},now=Date.now();if(id!==undefined){if(!(await db.cards.get(id)))throw new Error('Flashcard not found.');await db.cards.update(id,{...clean,updatedAt:now});return id}return db.cards.add({...clean,createdAt:now,updatedAt:now,reviewCount:0,correctCount:0})},
  async remove(id:number):Promise<void>{await db.transaction('rw',db.cards,db.reviews,async()=>{await db.cards.delete(id);await db.reviews.where('cardId').equals(id).delete()})},
  async recordReview(id:number,rating:Rating):Promise<void>{if(!ratings.includes(rating))throw new Error('Invalid review rating.');await db.transaction('rw',db.cards,db.reviews,async()=>{const card=await db.cards.get(id);if(!card)throw new Error('Flashcard not found.');const now=Date.now();await db.reviews.add({cardId:id,rating,reviewedAt:now});await db.cards.update(id,{reviewCount:card.reviewCount+1,correctCount:card.correctCount+(rating==='good'||rating==='easy'?1:0),lastReviewedAt:now,updatedAt:now})})},
