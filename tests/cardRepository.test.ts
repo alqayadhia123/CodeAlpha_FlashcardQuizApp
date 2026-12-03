@@ -61,6 +61,15 @@ describe('cardRepository', () => {
     expect((await db.cards.get(restored.id as number))?.reviewCount).toBe(2);
   });
 
+  it('rejects backups larger than 5 MiB before parsing', async () => {
+    const oversized = ' '.repeat(5 * 1024 * 1024 + 1);
+    await expect(cardRepository.importJson(oversized)).rejects.toThrow(
+      'Backup file exceeds the 5 MiB size limit.',
+    );
+    expect(await db.cards.count()).toBe(0);
+    expect(await db.reviews.count()).toBe(0);
+  });
+
   it('rejects malformed JSON', async () => {
     await expect(cardRepository.importJson('{bad')).rejects.toThrow('Backup is not valid JSON.');
   });
