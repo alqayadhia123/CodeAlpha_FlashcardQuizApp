@@ -8,8 +8,8 @@ export function normalizeAnswer(value:string):string {
  return value.normalize('NFKC').toLocaleLowerCase()
   .replace(/[ًٌٍَُِّْـ]/g,'')
   .replace(/[أإآ]/g,'ا').replace(/ى/g,'ي')
-  .replace(/[.,!?؟،؛:()[\\]{}\"']/g,' ')
-  .replace(/\\s+/g,' ').trim();
+  .replace(/[.,!?؟،؛:(){}"']/g,' ')
+  .replace(/\s+/g,' ').trim();
 }
 export function answersMatch(expected:string,actual:string):boolean {
  const left=normalizeAnswer(expected),right=normalizeAnswer(actual);
