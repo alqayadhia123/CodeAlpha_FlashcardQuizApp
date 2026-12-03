@@ -3,7 +3,7 @@
 
 button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #a89cff;outline-offset:2px}@media(max-width:650px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.sidebar{overflow-x:auto;justify-content:flex-start}.sidebar button{flex:0 0 auto;white-space:nowrap}}
 
-/* Keep the add/edit card dialog usable on short screens and with the mobile keyboard open. */
+/* The modal has a dedicated scroll region and a non-scrolling action footer. */
 .overlay{
  position:fixed;
  inset:0;
@@ -14,19 +14,30 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
  justify-content:center;
  box-sizing:border-box;
 }
-.overlay form{
+.overlay .card-modal{
  display:flex;
  flex-direction:column;
- gap:12px;
+ gap:0;
  width:min(100%,480px);
  min-width:0;
  max-width:100%;
+ max-height:calc(100vh - 24px);
  max-height:calc(100dvh - 24px);
- overflow-y:auto;
- overscroll-behavior:contain;
+ overflow:hidden;
  box-sizing:border-box;
 }
-.overlay form label{
+.overlay .modal-header{flex:0 0 auto;min-width:0}
+.overlay .modal-body{
+ flex:1 1 auto;
+ min-height:0;
+ overflow-y:auto;
+ overscroll-behavior:contain;
+ display:flex;
+ flex-direction:column;
+ gap:12px;
+ padding:0 1px 8px;
+}
+.overlay .modal-body label{
  display:flex;
  flex-direction:column;
  gap:6px;
@@ -35,24 +46,21 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
  max-width:100%;
  box-sizing:border-box;
 }
-.overlay form input,.overlay form textarea,.overlay form select{
+.overlay .modal-body input,.overlay .modal-body textarea,.overlay .modal-body select{
  width:100%;
  min-width:0;
  max-width:100%;
  box-sizing:border-box;
 }
-.overlay form textarea{min-height:64px;max-height:140px}
-.overlay form .line{min-width:0;flex-wrap:wrap}
-.overlay form>.line:last-child{
- position:sticky;
- bottom:0;
- z-index:1;
+.overlay .modal-body textarea{min-height:64px;max-height:140px}
+.overlay .modal-actions{
+ flex:0 0 auto;
  display:flex;
  align-items:center;
  justify-content:flex-end;
  gap:8px;
  padding-top:12px;
  margin-top:auto;
- flex-shrink:0;
  background:white;
+ border-top:1px solid #eef0f5;
 }
