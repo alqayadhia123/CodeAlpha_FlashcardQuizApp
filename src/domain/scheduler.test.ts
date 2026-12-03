@@ -7,8 +7,8 @@ describe('FSRS-7 review scheduling',()=>{
     const now=new Date('2026-12-03T12:00:00.000Z');
     const card=scheduler.newCard({now});
     const result=scheduler.review({card,grade:Rating.Good,now});
-    expect(result.card.due).toBeInstanceOf(Date);
-    expect(result.card.due.getTime()).toBeGreaterThan(now.getTime());
+    expect(result.card.dueAt).toBeInstanceOf(Date);
+    expect(result.card.dueAt.getTime()).toBeGreaterThan(now.getTime());
     expect(result.card.reps).toBe(1);
   });
 
