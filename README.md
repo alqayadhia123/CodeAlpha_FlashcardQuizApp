@@ -1,22 +1,22 @@
 # CodeAlpha Flashcard Quiz App
 
-A bilingual, offline-first Progressive Web App for creating, organizing, studying, and reviewing flashcards.
+Bilingual English/Arabic offline-first Progressive Web App for creating, organizing, studying, and reviewing flashcards.
 
-## Development status
+## Features
+- Create, edit, delete, search, and categorize flashcards.
+- Study mode with answer reveal and previous/next navigation.
+- Four recall ratings: Again, Hard, Good, Easy.
+- Review history and per-card accuracy counters.
+- JSON backup export/import with validation.
+- Responsive layout and Arabic RTL interface.
+- IndexedDB persistence through Dexie.
+- Installable PWA with app-shell offline caching.
 
-The repository is being initialized through a PATCH-FIRST workflow. Application source, tests, and CI configuration will be added on a dedicated working branch. The default branch is not being used for feature development.
+## Stack
+React 19 · TypeScript 5 · Vite 6 · Dexie 4 · Vitest · Testing Library · Workbox.
 
-## Planned stack
-
-- React 19 + TypeScript
-- Vite 6
-- Dexie / IndexedDB
-- Vitest + Testing Library
-- vite-plugin-pwa / Workbox
-
-## Local setup
-
-Requires Node.js 20.19+ and npm 10+.
+## Requirements and run
+Node.js 20.19+ and npm 10+.
 
 ```bash
 npm install
@@ -24,11 +24,14 @@ npm run dev
 ```
 
 ## Quality gates
-
 ```bash
 npm run typecheck
 npm test
 npm run build
 ```
 
-No deployment has been performed. The project will not be considered release-ready until CI and Android browser smoke tests pass.
+## Data/privacy
+Data remains in IndexedDB on the current browser/device. There is no account or cloud synchronization. Export backups before clearing browser data. This is a learning tool, not an accredited assessment system.
+
+## Verification status
+CI is configured to run typecheck, tests, and production build. Do not claim release readiness until the workflow passes and Android Chrome manual checks are recorded.
