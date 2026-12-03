@@ -3,6 +3,18 @@
 
 button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #a89cff;outline-offset:2px}@media(max-width:650px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.sidebar{overflow-x:auto;justify-content:flex-start}.sidebar button{flex:0 0 auto;white-space:nowrap}}
 
+
+/* Keep the submit action visible: the generic .line button rule otherwise
+   overrides .primary's background because it has greater specificity. */
+.overlay .modal-actions button.primary{
+ background:#6657d8;
+ color:#fff;
+ border:1px solid #6657d8;
+ padding:9px 12px;
+ min-height:40px;
+ flex:0 0 auto;
+}
+
 /* The modal has a dedicated scroll region and a non-scrolling action footer. */
 .overlay{
  position:fixed;
