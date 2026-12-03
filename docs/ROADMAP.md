@@ -5,7 +5,8 @@
 - [x] Dexie persistence and backup
 - [x] Bilingual library and study shell
 - [x] FSRS-7 integration draft
-- [ ] CI green and Android smoke test
+- [x] CI quality gates pass on the active-recall candidate
+- [ ] Android smoke test
 
 ## v0.2 — Active recall
 - [x] Pure domain primitives for learn/write/match/mock-test

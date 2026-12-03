@@ -18,9 +18,6 @@
 - [ ] Complete Learn, Write, Match, and Mock Test sessions using persisted cards
 - [ ] Verify exact-match typing and manual self-grading for non-exact answers
 - [ ] Verify quiz options remain stable after selecting an answer
-- [ ] Complete Learn, Write, Match, and Mock Test sessions with persisted cards
-- [ ] Verify exact-match typing and manual self-grading for non-exact answers
-- [ ] Verify quiz options do not reshuffle after selecting an answer
 - [ ] Switch Arabic/English and verify RTL/LTR
 - [ ] Export backup, clear site data, restore backup
 - [ ] Offline reload after first successful visit
