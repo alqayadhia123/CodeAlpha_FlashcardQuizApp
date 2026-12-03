@@ -5,6 +5,9 @@ Bilingual English/Arabic offline-first Progressive Web App for creating, organiz
 ## Features
 - Create, edit, delete, search, and categorize flashcards.
 - Study mode with answer reveal and previous/next navigation.
+- FSRS-7 adaptive spaced repetition and due-card queue.
+- Active-recall domain toolkit: Learn queue, Arabic-aware typed-answer matching, matching pairs, and multiple-choice question generation.
+- Product, architecture, reference research, roadmap, and QA documentation.
 - Four recall ratings: Again, Hard, Good, Easy.
 - FSRS-7 adaptive spaced repetition with 90% desired retention.
 - Per-card due dates and local review scheduling.
