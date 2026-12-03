@@ -4,12 +4,12 @@
 
 An English/Arabic, offline-first flashcard Progressive Web App (PWA) built as a CodeAlpha application-development project. Create cards, organize them by category, practice active recall, and keep your learning data in the browser.
 
-> **Project status:** foundation / v0.1.0. The live demo is not published yet. Advanced study modes and analytics are tracked in the roadmap and are not presented as completed UI features.
+ > **Project status:** v0.2 active-recall candidate. The Learn, Write, Match, and Mock Test interfaces are implemented on the work branch. A Vercel Preview is available for review; this is not a production release.
 
 ## Current features
 
 - Create, edit, delete, search, and filter flashcards by category.
-- Study flow with answer reveal and previous/next navigation.
+- Classic FSRS review flow with answer reveal, previous/next navigation, and four recall ratings.\n- Learner-facing Learn rounds with missed-card revisit, exact-match Write practice with self-grading for non-exact answers, timed-free Match pairs, and randomized Mock Tests with answer feedback.
 - Four recall ratings: Again, Hard, Good, and Easy.
 - FSRS-7 scheduling integration through `ts-fsrs` (desired retention configured to 0.9).
 - Per-card review counters and accuracy display.
@@ -20,7 +20,7 @@ An English/Arabic, offline-first flashcard Progressive Web App (PWA) built as a 
 
 ## Roadmap
 
-Learn / Write / Match / Mock Test screens, decks and tags, subject-level analytics, CSV/PDF/Anki import, concept maps, and a validated adaptive mastery model are planned. See [docs/ROADMAP.md](docs/ROADMAP.md).
+Decks and tags, subject-level analytics, CSV/PDF/Anki import, concept maps, and a validated adaptive mastery model remain planned. The active-recall screens are now implemented; keyboard and screen-reader QA remains outstanding. See [docs/ROADMAP.md](docs/ROADMAP.md).
 
 ## Tech stack
 
@@ -52,9 +52,9 @@ GitHub Actions runs the same three gates for pushes to `main` and `work/**`, and
 
 ## Live preview and browser development
 
-- **Live demo:** not published yet; no live URL is claimed.
+- **Vercel Preview (review only):** https://recall-flashcard-studio-ifcb5q28o-alqayadhia-5816s-projects.vercel.app\n- **Preview branch:** `work/flashcard-pwa-v0.1.0` · commit `44bc9119c32ad6d18bc4e76b1e1a078a9ed4cb3f`. This URL is not a production release.
 - **StackBlitz:** use its GitHub import flow to open the public repository in a browser-based development environment. It is a convenience for inspection, not a substitute for the repository's CI gates.
-- **Free static hosting:** [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) documents Cloudflare Pages and Vercel setup. No deployment has been performed.
+- **Production hosting:** not configured or authorized. Preview deployment only.
 
 ## Architecture, testing, and demo
 

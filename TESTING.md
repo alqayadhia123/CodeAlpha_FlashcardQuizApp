@@ -21,16 +21,16 @@ A failure in an earlier step prevents later steps from running in that job. Reco
 
 ## Current automated test coverage
 
-The repository currently contains a `tests/cardRepository.test.ts` suite covering:
+Automated suites cover repository persistence and the pure study-mode domain helpers. Current coverage includes:
 
 - Card creation and listing.
 - Required-question validation.
 - Updating card content without resetting review metrics.
 - Deleting a card and its associated review history.
 - A reviewed-card JSON backup round-trip, including FSRS date rehydration and a subsequent review.
-- Rejection of malformed JSON and unsupported backup schema versions.
+- Rejection of malformed JSON and unsupported backup schema versions.\n- Arabic diacritic normalization and strict exact-answer matching (partial/approximate answers are rejected).\n- Learn queue sizing/requeue behavior, matching-pair construction, and unique multiple-choice options.
 
-This suite does **not yet** prove full FSRS backup restoration, schema-version validation, review-event boundary validation, UI accessibility, offline behavior, or Android installation.
+Automated domain tests do not prove learner-facing interaction quality. UI accessibility, full browser interaction, offline behavior, and Android installation still require manual verification.
 
 ## Manual browser checklist
 

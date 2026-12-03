@@ -9,11 +9,11 @@
 - [ ] JSON export/restore round-trip preserves Date fields
 - [ ] Import rejects malformed data without partial writes
 - [ ] Arabic answer normalization tests pass
-- [ ] Mock-test distractors are unique and never omit the correct answer
+- [ ] Mock-test distractors are unique and never omit the correct answer\n- [ ] Learn queue requeues a missed card no more than once per session
 
 ## Manual desktop
 - [ ] Create, edit, delete, search, filter cards
-- [ ] Study due cards and rate Again/Hard/Good/Easy
+- [ ] Study due cards and rate Again/Hard/Good/Easy\n- [ ] Complete Learn, Write, Match, and Mock Test sessions with persisted cards\n- [ ] Verify exact-match typing and manual self-grading for non-exact answers\n- [ ] Verify quiz options do not reshuffle after selecting an answer
 - [ ] Switch Arabic/English and verify RTL/LTR
 - [ ] Export backup, clear site data, restore backup
 - [ ] Offline reload after first successful visit
