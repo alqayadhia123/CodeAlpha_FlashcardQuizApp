@@ -3,9 +3,56 @@
 
 button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #a89cff;outline-offset:2px}@media(max-width:650px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.sidebar{overflow-x:auto;justify-content:flex-start}.sidebar button{flex:0 0 auto;white-space:nowrap}}
 
-/* Keep the add/edit card dialog and its fields inside the viewport. */
-.overlay{overflow-y:auto;box-sizing:border-box}
-.overlay form{width:min(100%,470px);min-width:0;max-width:100%;box-sizing:border-box}
-.overlay form label{display:flex;flex-direction:column;gap:6px;width:100%;min-width:0;max-width:100%;box-sizing:border-box}
-.overlay form input,.overlay form textarea,.overlay form select{width:100%;min-width:0;max-width:100%;box-sizing:border-box}
+/* Keep the add/edit card dialog usable on short screens and with the mobile keyboard open. */
+.overlay{
+ position:fixed;
+ inset:0;
+ padding:12px;
+ overflow-y:auto;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ box-sizing:border-box;
+}
+.overlay form{
+ display:flex;
+ flex-direction:column;
+ gap:12px;
+ width:min(100%,480px);
+ min-width:0;
+ max-width:100%;
+ max-height:calc(100dvh - 24px);
+ overflow-y:auto;
+ overscroll-behavior:contain;
+ box-sizing:border-box;
+}
+.overlay form label{
+ display:flex;
+ flex-direction:column;
+ gap:6px;
+ width:100%;
+ min-width:0;
+ max-width:100%;
+ box-sizing:border-box;
+}
+.overlay form input,.overlay form textarea,.overlay form select{
+ width:100%;
+ min-width:0;
+ max-width:100%;
+ box-sizing:border-box;
+}
+.overlay form textarea{min-height:64px;max-height:140px}
 .overlay form .line{min-width:0;flex-wrap:wrap}
+.overlay form>.line:last-child{
+ position:sticky;
+ bottom:0;
+ z-index:1;
+ display:flex;
+ align-items:center;
+ justify-content:flex-end;
+ gap:8px;
+ padding-top:12px;
+ margin-top:auto;
+ flex-shrink:0;
+ background:white;
+}
