@@ -27,8 +27,8 @@ The repository currently contains a `tests/cardRepository.test.ts` suite coverin
 - Required-question validation.
 - Updating card content without resetting review metrics.
 - Deleting a card and its associated review history.
-- A basic JSON backup round-trip for an unreviewed card.
-- Rejection of malformed JSON.
+- A reviewed-card JSON backup round-trip, including FSRS date rehydration and a subsequent review.
+- Rejection of malformed JSON and unsupported backup schema versions.
 
 This suite does **not yet** prove full FSRS backup restoration, schema-version validation, review-event boundary validation, UI accessibility, offline behavior, or Android installation.
 
@@ -41,7 +41,7 @@ This suite does **not yet** prove full FSRS backup restoration, schema-version v
 - [ ] Rate a card with each of the four ratings.
 - [ ] Confirm review counters and due-card behavior.
 - [ ] Export a JSON backup.
-- [ ] Restore a backup containing reviewed cards and confirm FSRS date fields survive (blocked until serialization hardening is implemented).
+- [ ] Restore a backup containing reviewed cards and confirm FSRS date fields survive in the browser.
 - [ ] Reload and verify IndexedDB persistence.
 - [ ] Load the app online, then test the cached app shell offline.
 - [ ] Switch English/Arabic and inspect RTL.
