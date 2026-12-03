@@ -1,17 +1,63 @@
-# Test strategy
+# Testing and Release Checklist
 
-Automated tests cover creation/listing, required-field validation, updating without resetting review metrics, atomic deletion of review history, JSON backup round-trip, and malformed backup rejection.
+## Automated quality gates
 
-## Manual pre-release checklist
-- [ ] Create/edit/delete a card.
-- [ ] Search by question, answer, and category.
+The GitHub Actions workflow runs the following commands in order:
+
+1. `npm install --no-audit --no-fund`
+2. `npm run typecheck`
+3. `npm test`
+4. `npm run build`
+
+Run the same gates locally before pushing:
+
+```bash
+npm run typecheck
+npm test
+npm run build
+```
+
+A failure in an earlier step prevents later steps from running in that job. Record the workflow URL, commit SHA, and each step result when reporting verification.
+
+## Current automated test coverage
+
+The repository currently contains a `tests/cardRepository.test.ts` suite covering:
+
+- Card creation and listing.
+- Required-question validation.
+- Updating card content without resetting review metrics.
+- Deleting a card and its associated review history.
+- A basic JSON backup round-trip for an unreviewed card.
+- Rejection of malformed JSON.
+
+This suite does **not yet** prove full FSRS backup restoration, schema-version validation, review-event boundary validation, UI accessibility, offline behavior, or Android installation.
+
+## Manual browser checklist
+
+- [ ] Create, edit, and delete a card.
+- [ ] Search question, answer, and category text.
 - [ ] Filter by category.
-- [ ] Reveal answers and navigate first/last boundaries.
-- [ ] Rate cards and verify counters.
-- [ ] Export/import JSON backup.
+- [ ] Reveal an answer and navigate first/last boundaries.
+- [ ] Rate a card with each of the four ratings.
+- [ ] Confirm review counters and due-card behavior.
+- [ ] Export a JSON backup.
+- [ ] Restore a backup containing reviewed cards and confirm FSRS date fields survive (blocked until serialization hardening is implemented).
 - [ ] Reload and verify IndexedDB persistence.
-- [ ] First load online, then verify app shell offline.
+- [ ] Load the app online, then test the cached app shell offline.
 - [ ] Switch English/Arabic and inspect RTL.
-- [ ] Test 360px viewport and keyboard navigation.
+- [ ] Test narrow viewport (360px) and keyboard navigation.
+- [ ] Check focus visibility, accessible names, dialog Escape behavior, and screen-reader announcements.
 
-Automated test/build results are pending CI. No pass is claimed until GitHub Actions is green and Android Chrome manual checks are documented.
+## Android Chrome / PWA checklist
+
+- [ ] Open the candidate build in Android Chrome.
+- [ ] Verify responsive layout and touch targets.
+- [ ] Install the PWA where the browser offers installation.
+- [ ] Launch the installed app and verify core flows.
+- [ ] Verify offline launch after a successful initial online load.
+- [ ] Export a backup and verify the file is accessible.
+- [ ] Record Android version, Chrome version, date, and screenshots/results.
+
+## Release rule
+
+Do not tag, deploy, or claim release-ready status until all three automated gates pass on the exact candidate commit, the restore limitation is fixed and covered by tests, and manual browser/Android checks are recorded. CI success does not prove Android behavior.
