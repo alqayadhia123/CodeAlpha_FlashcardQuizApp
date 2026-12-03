@@ -29,6 +29,7 @@ Automated suites cover repository persistence and the pure study-mode domain hel
 - Deleting a card and its associated review history.
 - A reviewed-card JSON backup round-trip, including FSRS date rehydration and a subsequent review.
 - Rejection of malformed JSON and unsupported backup schema versions.
+- Rejection of JSON backups larger than the 5 MiB import limit before parsing or database writes.
 - Arabic diacritic normalization and strict exact-answer matching (partial/approximate answers are rejected).
 - Learn queue sizing/requeue behavior, matching-pair construction, and unique multiple-choice options.
 
