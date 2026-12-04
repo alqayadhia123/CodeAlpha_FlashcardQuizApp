@@ -4,7 +4,7 @@
 
 Recall is an offline-first flashcard PWA built with React, TypeScript, Vite, Dexie/IndexedDB, and `ts-fsrs`.
 
-This document distinguishes implemented behavior from planned learning-science work. In particular, FSRS scheduling is integrated in the repository layer; a validated learner-mastery estimator is **not implemented yet**.
+This document distinguishes implemented behavior from planned learning-science work. FSRS scheduling is integrated in the repository layer; a validated learner-mastery estimator is **not implemented yet**.
 
 ## 2. Runtime architecture
 
@@ -24,10 +24,11 @@ Card repository API (src/db/cardRepository.ts)
 - `src/domain/`: domain types, card validation, and pure calculations. Domain code should remain independent of React and Dexie.
 - `src/db/`: persistence boundary, transactions, scheduling orchestration, and backup import/export.
 - `src/App.tsx`: UI state, navigation, language direction, and user interactions. It should call repository functions rather than query IndexedDB directly.
-- `tests/`: automated repository tests using Vitest and the configured IndexedDB test environment.
+- `src/StudyModes.tsx` and `src/features/study/`: learner-facing Learn, Write, Match, and Mock Test sessions, answer normalization, and session logic.
+- `tests/`: automated repository, domain, and UI tests using Vitest and the configured IndexedDB test environment.
 - `docs/`: architecture, testing, deployment, and demonstration guidance.
 
-The current UI is a bilingual Library and Study experience. Learn/Write/Match/Mock Test, deck/tag management, analytics, imports beyond JSON, and concept graphs remain roadmap work unless a later implementation and tests prove otherwise.
+The bilingual Library and Study experience includes implemented Learn, Write, Match, and Mock Test modes. Automated tests cover key session behavior and typed-answer feedback. Deck/tag management, learning analytics, CSV/TSV/PDF/Anki imports, and concept graphs remain roadmap work. Keyboard and screen-reader QA and Android device smoke testing remain manual release checks.
 
 ## 3. FSRS scheduling is not the same as mastery
 
@@ -88,9 +89,9 @@ Statistics must be derived from actual recorded user review events or explicitly
 
 ### Implemented restore hardening and remaining boundaries
 
-JSON serialization converts JavaScript `Date` values nested inside the FSRS scheduler object into ISO strings. The current importer now validates backup schema version 1, card fields and counters, review-event references, and required FSRS-7 state fields. It reconstructs the FSRS `dueAt` and `lastReviewAt` values as JavaScript `Date` objects before persistence, remaps imported card IDs, and performs card/review insertion in one transaction.
+JSON serialization converts JavaScript `Date` values nested inside the FSRS scheduler object into ISO strings. The current importer validates backup schema version 1, card fields and counters, review-event references, and required FSRS-7 state fields. It reconstructs the FSRS `dueAt` and `lastReviewAt` values as JavaScript `Date` objects before persistence, remaps imported card IDs, and performs card/review insertion in one transaction.
 
-A repository test now exercises a reviewed-card backup round-trip, verifies restored date objects, and submits another review after restore. This is test coverage added to the branch; its CI result is still pending until the workflow completes on the candidate commit.
+A repository test exercises a reviewed-card backup round-trip, verifies restored date objects, and submits another review after restore. The GitHub Actions quality-gate workflow has passed for the reviewed active-recall candidate commit; verify the workflow attached to the exact branch head before treating any later changes as validated.
 
 The importer intentionally rejects unsupported schema versions and incomplete FSRS state rather than fabricating missing scheduling values. It does not perform cross-version FSRS state migration, cloud synchronization, or deduplicating merge imports. Any future schema change must use an explicit Dexie version migration. Never silently reset the database or rewrite historical scheduling state to accommodate a new schema.
 
