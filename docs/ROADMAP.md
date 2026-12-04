@@ -4,8 +4,8 @@
 - [x] React + TypeScript + Vite
 - [x] Dexie persistence and backup
 - [x] Bilingual library and study shell
-- [x] FSRS-7 integration draft
-- [x] CI quality gates pass on the active-recall candidate
+- [x] FSRS-7 integration
+- [x] CI quality gates pass on the reviewed active-recall candidate
 - [ ] Android smoke test
 
 ## v0.2 — Active recall
@@ -33,4 +33,4 @@
 - [ ] Optional browser-local speech
 
 ## Release gates
-No version tag or deployment until CI passes, migration and backup restore are tested, and Android PWA checks are documented.
+No version tag or deployment until CI passes on the exact candidate commit, migration and backup restore are tested, and Android PWA checks are documented.
