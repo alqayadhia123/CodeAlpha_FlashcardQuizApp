@@ -1,5 +1,6 @@
-import {fireEvent, render, screen} from '@testing-library/react';
-import {beforeEach, describe, expect, it, vi} from 'vitest';
+import {cleanup, fireEvent, render, screen} from '@testing-library/react';
+import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest';
+afterEach(cleanup);
 
 const repository = vi.hoisted(() => ({
   list: vi.fn(),
@@ -41,7 +42,7 @@ describe('card editor modal accessibility', () => {
 
   it('traps keyboard focus, locks background scroll, and restores focus on close', () => {
     render(<App />);
-    const opener = screen.getByRole('button', {name: 'Add card'});
+    const opener = screen.getAllByRole('button', {name: 'Add card'})[0];
     opener.focus();
     fireEvent.click(opener);
 
