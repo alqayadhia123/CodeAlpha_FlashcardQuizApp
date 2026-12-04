@@ -5,14 +5,37 @@ const labels={en:{library:'Library',study:'Study mode',total:'Total cards',corre
 type Lang=keyof typeof labels;const blank:CardInput={question:'',answer:'',category:'General'};
 export default function App(){
  const [lang,setLang]=useState<Lang>('en'),[cards,setCards]=useState<Flashcard[]>([]),[view,setView]=useState<'library'|'study'|StudyModeKey>('library'),[query,setQuery]=useState(''),[category,setCategory]=useState('all'),[index,setIndex]=useState(0),[reveal,setReveal]=useState(false),[modal,setModal]=useState(false),[editing,setEditing]=useState<number|undefined>(),[form,setForm]=useState<CardInput>(blank),[error,setError]=useState(''),[toast,setToast]=useState('');
- const fileRef=useRef<HTMLInputElement>(null),toastTimerRef=useRef<number|undefined>(undefined),t=labels[lang],rtl=lang==='ar';const modeTitles:Record<StudyModeKey,string>={learn:rtl?'التعلّم':'Learn',write:rtl?'اكتب الإجابة':'Write',match:rtl?'المطابقة':'Match','mock-test':rtl?'اختبار تجريبي':'Mock Test'};
+ const fileRef=useRef<HTMLInputElement>(null),dialogRef=useRef<HTMLFormElement>(null),openerRef=useRef<HTMLElement|null>(null),toastTimerRef=useRef<number|undefined>(undefined),t=labels[lang],rtl=lang==='ar';const modeTitles:Record<StudyModeKey,string>={learn:rtl?'التعلّم':'Learn',write:rtl?'اكتب الإجابة':'Write',match:rtl?'المطابقة':'Match','mock-test':rtl?'اختبار تجريبي':'Mock Test'};
  async function refresh(){setCards(await cardRepository.list())}
  function showToast(message:string){if(toastTimerRef.current!==undefined)window.clearTimeout(toastTimerRef.current);setToast(message);toastTimerRef.current=window.setTimeout(()=>{setToast('');toastTimerRef.current=undefined},2400)}
  useEffect(()=>{void refresh();return()=>{if(toastTimerRef.current!==undefined)window.clearTimeout(toastTimerRef.current)}},[]);
- useEffect(()=>{if(!modal)return;const onKeyDown=(event:KeyboardEvent)=>{if(event.key==='Escape')setModal(false)};window.addEventListener('keydown',onKeyDown);return()=>window.removeEventListener('keydown',onKeyDown)},[modal]);
+ useEffect(()=>{
+  if(!modal){
+   const opener=openerRef.current;
+   if(opener?.isConnected)opener.focus();
+   openerRef.current=null;
+   return;
+  }
+  const previousOverflow=document.body.style.overflow;
+  document.body.style.overflow='hidden';
+  const dialog=dialogRef.current;
+  const getFocusable=()=>Array.from(dialog?.querySelectorAll<HTMLElement>('button:not([disabled]),input:not([disabled]),textarea:not([disabled]),select:not([disabled]),[tabindex]:not([tabindex="-1"])')??[]);
+  getFocusable()[0]?.focus();
+  const onKeyDown=(event:KeyboardEvent)=>{
+   if(event.key==='Escape'){event.preventDefault();setModal(false);return}
+   if(event.key!=='Tab')return;
+   const focusable=getFocusable();
+   if(!focusable.length){event.preventDefault();return}
+   const first=focusable[0],last=focusable[focusable.length-1];
+   if(event.shiftKey&&(document.activeElement===first||!dialog?.contains(document.activeElement))){event.preventDefault();last.focus()}
+   else if(!event.shiftKey&&(document.activeElement===last||!dialog?.contains(document.activeElement))){event.preventDefault();first.focus()}
+  };
+  window.addEventListener('keydown',onKeyDown);
+  return()=>{window.removeEventListener('keydown',onKeyDown);document.body.style.overflow=previousOverflow};
+ },[modal]);
  const filtered=useMemo(()=>cards.filter(c=>(category==='all'||c.category===category)&&`${c.question} ${c.answer} ${c.category}`.toLowerCase().includes(query.toLowerCase())),[cards,category,query]);
  const dueFiltered=filtered.filter(c=>c.dueAt===undefined||c.dueAt<=Date.now()),studyCards=view==='study'?dueFiltered:filtered;const categories=[...new Set(cards.map(c=>c.category))],current=studyCards[index],reviews=cards.reduce((n,c)=>n+c.reviewCount,0),correct=cards.reduce((n,c)=>n+c.correctCount,0),dueCount=cards.filter(c=>c.dueAt===undefined||c.dueAt<=Date.now()).length;
- function open(card?:Flashcard){setEditing(card?.id);setForm(card?{question:card.question,answer:card.answer,category:card.category}:blank);setError('');setModal(true)}
+ function open(card?:Flashcard){openerRef.current=document.activeElement instanceof HTMLElement?document.activeElement:null;setEditing(card?.id);setForm(card?{question:card.question,answer:card.answer,category:card.category}:blank);setError('');setModal(true)}
  async function save(e:FormEvent){e.preventDefault();try{await cardRepository.save(form,editing);setModal(false);showToast('Saved');await refresh()}catch(e){setError(e instanceof Error?e.message:'Invalid input')}}
  async function remove(c:Flashcard){if(c.id===undefined||!confirm('Delete this card and its review history?'))return;await cardRepository.remove(c.id);setIndex(0);await refresh()}
  async function rate(r:Rating){if(!current?.id||filtered.length===0)return;await cardRepository.recordReview(current.id,r);const updatedCards=await cardRepository.list();setCards(updatedCards);setReveal(false);const normalizedQuery=query.toLowerCase();const nextDue=updatedCards.filter(c=>(category==='all'||c.category===category)&&`${c.question} ${c.answer} ${c.category}`.toLowerCase().includes(normalizedQuery)&&(c.dueAt===undefined||c.dueAt<=Date.now()));const safeIndex=Math.min(Math.max(index,0),Math.max(nextDue.length-1,0));setIndex(nextDue.length>0?safeIndex:0)}
@@ -26,6 +49,6 @@ export default function App(){
  {view==='library'?<><div className="tools"><label><Search/><input value={query} placeholder={t.search} onChange={e=>{setQuery(e.target.value);setIndex(0)}}/></label><select value={category} onChange={e=>{setCategory(e.target.value);setIndex(0)}}><option value="all">{t.all}</option>{categories.map(c=><option key={c}>{c}</option>)}</select></div>
  {filtered.length?<div className="cards">{filtered.map(c=><article key={c.id}><div className="line"><span>{c.category}</span><button onClick={()=>void remove(c)}><Trash2/></button></div><h3>{c.question}</h3><p>{c.answer}</p><div className="line"><small>{c.reviewCount} {t.reviews} · {accuracy(c.correctCount,c.reviewCount)}%</small><button onClick={()=>open(c)}>{t.edit}</button></div></article>)}</div>:<div className="empty"><h2>{t.empty}</h2><p>{t.hint}</p><button className="primary" onClick={()=>void sample()}>{t.sample}</button></div>}</>:view==='study'?<section className="study">{current?<><small>{index+1} / {dueFiltered.length} · {current.category}</small><article><small>{reveal?t.answer:t.question}</small><h2>{reveal?current.answer:current.question}</h2>{!reveal&&<button className="primary" onClick={()=>setReveal(true)}>{t.reveal}</button>}</article><div className="study-actions"><button disabled={!index} onClick={()=>{setIndex(i=>i-1);setReveal(false)}}><ChevronLeft/>{t.prev}</button>{reveal&&(['again','hard','good','easy'] as Rating[]).map(r=><button key={r} onClick={()=>void rate(r)}>{t[r]}</button>)}<button disabled={index>=dueFiltered.length-1} onClick={()=>{setIndex(i=>i+1);setReveal(false)}}>{t.next}<ChevronRight/></button></div></>:<div className="empty">{dueFiltered.length===0?(rtl?'لا توجد بطاقات مستحقة الآن. أحسنت!':'No cards are due right now. Great work!'):t.hint}</div>}</section>:<StudyModeSession mode={view} cards={cards} lang={lang} onExit={()=>setView('library')} onReview={async(id,rating)=>{await cardRepository.recordReview(id,rating);await refresh()}}/>}
  <footer>RECALL · CODEALPHA INTERNSHIP 2026 · LOCAL-FIRST</footer></div></section>
- {modal&&<div className="overlay"><form className="card-modal" role="dialog" aria-modal="true" aria-labelledby="card-modal-title" onSubmit={e=>void save(e)}><div className="line modal-header"><h2 id="card-modal-title">{editing?t.edit:t.add}</h2><button type="button" aria-label={t.cancel} onClick={()=>setModal(false)}><X/></button></div><div className="modal-body"><label>{t.question}<textarea required maxLength={500} value={form.question} onChange={e=>setForm(v=>({...v,question:e.target.value}))}/></label><label>{t.answer}<textarea required maxLength={1000} value={form.answer} onChange={e=>setForm(v=>({...v,answer:e.target.value}))}/></label><label>{t.category}<input required maxLength={60} value={form.category} onChange={e=>setForm(v=>({...v,category:e.target.value}))}/></label>{error&&<p className="error">{error}</p>}</div><div className="line modal-actions"><button type="button" onClick={()=>setModal(false)}>{t.cancel}</button><button type="submit" className="primary">{t.save}</button></div></form></div>}
+ {modal&&<div className="overlay"><form ref={dialogRef} className="card-modal" role="dialog" aria-modal="true" aria-labelledby="card-modal-title" onSubmit={e=>void save(e)}><div className="line modal-header"><h2 id="card-modal-title">{editing?t.edit:t.add}</h2><button type="button" aria-label={t.cancel} onClick={()=>setModal(false)}><X/></button></div><div className="modal-body"><label>{t.question}<textarea required maxLength={500} value={form.question} onChange={e=>setForm(v=>({...v,question:e.target.value}))}/></label><label>{t.answer}<textarea required maxLength={1000} value={form.answer} onChange={e=>setForm(v=>({...v,answer:e.target.value}))}/></label><label>{t.category}<input required maxLength={60} value={form.category} onChange={e=>setForm(v=>({...v,category:e.target.value}))}/></label>{error&&<p className="error">{error}</p>}</div><div className="line modal-actions"><button type="button" onClick={()=>setModal(false)}>{t.cancel}</button><button type="submit" className="primary">{t.save}</button></div></form></div>}
  {toast&&<div className="toast" role="status">{toast}<button onClick={()=>setToast('')}>×</button></div>}</main>
 }

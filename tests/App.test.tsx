@@ -32,3 +32,32 @@ describe('card editor modal', () => {
     expect(saveButton).toHaveAttribute('type', 'submit');
   });
 });
+
+describe('card editor modal accessibility', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    repository.list.mockResolvedValue([]);
+  });
+
+  it('traps keyboard focus, locks background scroll, and restores focus on close', () => {
+    render(<App />);
+    const opener = screen.getByRole('button', {name: 'Add card'});
+    opener.focus();
+    fireEvent.click(opener);
+
+    const dialog = screen.getByRole('dialog');
+    const focusable = Array.from(dialog.querySelectorAll<HTMLElement>(
+      'button:not([disabled]),input:not([disabled]),textarea:not([disabled]),select:not([disabled]),[tabindex]:not([tabindex="-1"])',
+    ));
+    expect(document.activeElement).toBe(focusable[0]);
+    expect(document.body.style.overflow).toBe('hidden');
+
+    fireEvent.keyDown(window, {key: 'Tab', shiftKey: true});
+    expect(document.activeElement).toBe(focusable[focusable.length - 1]);
+
+    fireEvent.keyDown(window, {key: 'Escape'});
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(document.activeElement).toBe(opener);
+    expect(document.body.style.overflow).toBe('');
+  });
+});

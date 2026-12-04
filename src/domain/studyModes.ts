@@ -1,4 +1,5 @@
 import type { Flashcard } from './card';
+import { normalizeArabic } from '../features/study/text/normalizeArabic';
 
 export type StudyMode = 'flashcards' | 'learn' | 'write' | 'match' | 'mock-test';
 
@@ -16,13 +17,10 @@ export interface QuizQuestion {
 }
 
 export function normalizeAnswer(value: string): string {
-  return value
-    .normalize('NFKC')
-    .toLowerCase()
-    .replace(/[\u064B-\u065F\u0670\u0640]/g, '')
-    .replace(/[أإآٱ]/g, 'ا')
-    .replace(/ى/g, 'ي')
-    // Keep technical-significant characters such as + and # (C++ !== C).
+  // Share Arabic normalization with Write mode while preserving technical
+  // operators such as + and # (C++ !== C). Folding alif maqsura is an
+  // explicit policy for this strict study-mode matcher.
+  return normalizeArabic(value, { foldYa: true, stripPunctuation: false })
     .replace(/[.,!?؟،؛:(){}"'\u2018\u2019\u201C\u201D]/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();

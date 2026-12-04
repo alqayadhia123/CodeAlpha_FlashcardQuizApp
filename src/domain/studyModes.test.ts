@@ -21,6 +21,11 @@ describe('study modes', () => {
     expect(normalizeAnswer('إِسْلَامٌ')).toBe('اسلام');
   });
 
+  it('uses shared Arabic normalization for bidi controls and Arabic digits', () => {
+    expect(normalizeAnswer('أحمد ١٢٣')).toBe('احمد 123');
+    expect(normalizeAnswer('\u202Eصنعاء\u202C')).toBe('صنعاء');
+  });
+
   it('compares normalized answers', () => {
     expect(answersMatch('صَنْعَاء', 'صنعاء')).toBe(true);
   });
