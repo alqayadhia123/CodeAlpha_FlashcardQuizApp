@@ -52,7 +52,8 @@ GitHub Actions runs the same three gates for pushes to `main` and `work/**`, and
 
 ## Live preview and browser development
 
-- **Vercel Preview (review only):** https://recall-flashcard-studio-hr4jg0z1g-alqayadhia-5816s-projects.vercel.app
+- **Requested Vercel deployment (review only):** https://recall-flashcard-studio-ir9hmx2qt-alqayadhia-5816s-projects.vercel.app (deployment snapshot from commit `2f3981d0b9fe80dbf9181896c3deb5388881e8b2`; not the latest work-branch commit).
+- **Latest work-branch preview:** verify the current Vercel deployment for `work/flashcard-pwa-v0.1.0` before sharing it as the newest build.
 - **Preview branch:** `work/flashcard-pwa-v0.1.0`. Verify the deployment's source commit and matching workflow before treating it as validated. This URL is not a production release.
 - **StackBlitz:** use its GitHub import flow to open the public repository in a browser-based development environment. It is a convenience for inspection, not a substitute for the repository's CI gates.
 - **Production hosting:** not configured or authorized. Preview deployment only.
