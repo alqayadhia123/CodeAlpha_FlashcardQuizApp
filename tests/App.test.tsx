@@ -62,3 +62,38 @@ describe('card editor modal accessibility', () => {
     expect(document.body.style.overflow).toBe('');
   });
 });
+
+describe('workspace navigation and document language', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    repository.list.mockResolvedValue([{
+      id: 1,
+      question: 'What is a PWA?',
+      answer: 'Progressive Web App',
+      category: 'Web',
+      createdAt: 1,
+      updatedAt: 1,
+      reviewCount: 0,
+      correctCount: 0,
+    }]);
+    repository.recordReview.mockResolvedValue(undefined);
+  });
+
+  it('resets the study session when switching between study modes', async () => {
+    render(<App />);
+    fireEvent.click(screen.getByRole('button', {name: /Learn/}));
+    fireEvent.click(await screen.findByRole('button', {name: 'Show answer'}));
+    fireEvent.click(screen.getByRole('button', {name: 'I knew it'}));
+    expect(await screen.findByText('Session complete')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', {name: 'Write the answer'}));
+    expect(await screen.findByText('What is a PWA?')).toBeInTheDocument();
+  });
+
+  it('updates the document language and direction when Arabic is selected', () => {
+    render(<App />);
+    fireEvent.click(screen.getByRole('button', {name: 'التبديل إلى العربية'}));
+    expect(document.documentElement).toHaveAttribute('lang', 'ar');
+    expect(document.documentElement).toHaveAttribute('dir', 'rtl');
+  });
+});
